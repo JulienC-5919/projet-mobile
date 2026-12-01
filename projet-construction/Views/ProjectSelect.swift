@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ProjectSelect: View {
+    let session: SessionViewModel
     @State private var searchText = ""
 
     var body: some View {
@@ -9,7 +10,11 @@ struct ProjectSelect: View {
                 Text("Projets")
                     .bold()
                 Spacer()
-                Button("+", action: {})
+                NavigationLink {
+                    NewProject(session: session)
+                } label: {
+                    Text("+")
+                }
             }
             .font(.largeTitle)
             
@@ -25,8 +30,19 @@ struct ProjectSelect: View {
             .background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
             
             ScrollView(.vertical) {
-                LazyHStack {
-                    
+                LazyVStack {
+                    ForEach(session.projects) { project in
+                        NavigationLink {
+                            Text("Journaux")
+                                .navigationTitle(project.name)
+                        } label: {
+                            VStack {
+                                Text(project.name).bold()
+                            }
+                            .padding()
+                            .background(Color("CardColor"))
+                        }
+                    }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

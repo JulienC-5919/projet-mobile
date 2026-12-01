@@ -7,7 +7,7 @@ import GRDB
     
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(session: session)
         }
     }
 }
