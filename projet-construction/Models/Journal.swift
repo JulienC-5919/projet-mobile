@@ -1,3 +1,5 @@
+import Foundation
+
 // météo
 struct Journal {
     let date: Date

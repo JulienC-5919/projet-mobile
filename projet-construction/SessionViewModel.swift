@@ -39,6 +39,56 @@ class SessionViewModel {
                     table.column("name", .text).notNull()
                 }
             }
+            migrator.registerMigration("createCompaniesAndSpecialties") { database in
+                try database.create(table: "company") { table in
+                    table.autoIncrementedPrimaryKey("id")
+                    table.column("name", .text).notNull()
+                    table.column("email", .text)
+                    table.column("address", .text)
+                    table.column("phoneNumber", .text)
+                }
+                try database.create(table: "specialty") { table in
+                    table.autoIncrementedPrimaryKey("id")
+                    table.column("name", .text).notNull().unique()
+                }
+                try database.create(table: "companySpecialty") { table in
+                    table.column("companyId", .integer)
+                        .notNull()
+                        .references("company", onDelete: .cascade)
+                    table.column("specialtyId", .integer)
+                        .notNull()
+                        .references("specialty", onDelete: .cascade)
+                    table.primaryKey(["companyId", "specialtyId"])
+                }
+                try database.create(
+                    index: "companySpecialty_specialtyId",
+                    on: "companySpecialty",
+                    columns: ["specialtyId"]
+                )
+            }
+            migrator.registerMigration("createCompanyPresences") { database in
+                try database.create(table: "companyPresence") { table in
+                    table.autoIncrementedPrimaryKey("id")
+                    table.column("companyId", .integer)
+                        .notNull()
+                        .references("company", onDelete: .cascade)
+                    table.column("projectId", .integer)
+                        .notNull()
+                        .references("project", onDelete: .cascade)
+                    table.column("workforce", .integer).notNull()
+                    table.column("workDescription", .text)
+                }
+                try database.create(
+                    index: "companyPresence_companyId",
+                    on: "companyPresence",
+                    columns: ["companyId"]
+                )
+                try database.create(
+                    index: "companyPresence_projectId",
+                    on: "companyPresence",
+                    columns: ["projectId"]
+                )
+            }
             try migrator.migrate(database)
             projects = try database.read { database in
                 try Project.fetchAll(database)
@@ -73,4 +123,3 @@ class SessionViewModel {
         projects = updatedProjects
     }
 }
-
