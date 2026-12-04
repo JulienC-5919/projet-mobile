@@ -39,7 +39,8 @@ struct ProjectSelect: View {
                                 Text(project.name).bold()
                             }
                             .padding()
-                            .background(Color("CardColor"))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(.card, in: RoundedRectangle(cornerRadius: 12))
                         }
                     }
                 }

@@ -26,11 +26,20 @@ struct ProjectView: View {
             // todo déficiences en attente et en retard
 
             Divider()
-            
-            Button(journalButtonTitle) {
+
+            Button {
                 Task { await openTodayJournal() }
+            } label: {
+                Text(journalButtonTitle)
+                    .font(.title3)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
             }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.roundedRectangle(radius: 12))
+            .tint(.blue)
             .disabled(todayJournalStatus == nil || isOpeningJournal)
+            .bold()
 
             if let journalError {
                 Text(journalError)
@@ -40,11 +49,30 @@ struct ProjectView: View {
             } else if todayJournalStatus == nil || isOpeningJournal {
                 ProgressView()
             }
-            Button("Journaux précédents") {} // désactiver si aucun journal précédent disponible
+            Button{} label: {
+                Text("Journaux précédents")
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.roundedRectangle(radius: 12))
+            .tint(.blue)
+            .disabled(todayJournalStatus == nil || isOpeningJournal)
+            .bold() // désactiver si aucun journal précédent disponible
 
             Divider()
 
-            Button("Ajouter une déficience") {}
+            Button {
+            } label: {
+                Text("Ajouter une déficience")
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.roundedRectangle(radius: 12))
+            .tint(.blue)
+            .disabled(todayJournalStatus == nil || isOpeningJournal)
+            .bold()
 
             Text("Déficiences")
             List {
@@ -59,6 +87,7 @@ struct ProjectView: View {
                 JournalView(session: session, journal: selectedJournal)
             }
         }
+        .padding()
     }
 
     @MainActor

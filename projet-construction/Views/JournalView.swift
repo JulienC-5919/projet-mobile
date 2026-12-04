@@ -6,21 +6,21 @@ struct JournalView: View {
 
     var body: some View {
         VStack {
-            Text("journal.date")
+            Text(journal.date.formatted())
                 .font(.headline)
             
             Text("MÉTÉO")
                 .font(.subheadline)
             HStack {
                 if let temperature = journal.weather.temperature {
-                    Text("\(temperature.formatted())°C")
+                    Text("\(temperature.formatted())°C").bold()
                 } else {
-                    Text("inconnue")
+                    Text("??°C").bold()
                 }
 
-                VStack {
-                    Text("Vent: \(journal.weather.windSpeed ?? 0) km/h")
-                    Text("Précipitations: \(journal.weather.precipitation ?? 0) mm")
+                VStack(alignment: .leading) {
+                    Text("Vent: \((journal.weather.windSpeed ?? 0).formatted(.number.precision(.fractionLength(0)))) km/h")
+                    Text("Précipitations: \((journal.weather.precipitation ?? 0).formatted(.number.precision(.fractionLength(0)))) mm")
                 }
             }
             .padding()
