@@ -33,7 +33,7 @@ struct ProjectSelect: View {
                 LazyVStack {
                     ForEach(session.projects) { project in
                         NavigationLink {
-                            ProjectSelect(session: session, project: project)
+                            ProjectView(session: session, project: project)
                         } label: {
                             VStack {
                                 Text(project.name).bold()
